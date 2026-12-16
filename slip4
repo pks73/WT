@@ -1,0 +1,8 @@
+// a. Names of hospitals with "Pediatric" specialization
+db.hospitals.find({ specializations: "Pediatric" }, { _id: 0, name: 1, city: 1 });
+// b. Names of all hospitals located in "Nashik" city
+db.hospitals.find({ city: "Nashik" }, { _id: 0, name: 1 });
+// c. Names of hospitals where "Dr. Deshmukh" visits
+db.hospitals.find({ visiting_doctors: "Dr. Deshmukh" }, { _id: 0, name: 1 });
+// d. Names of hospitals whose rating >= 4
+db.hospitals.find({ rating: { $gte: 4 } }, { _id: 0, name: 1, rating: 1 });
