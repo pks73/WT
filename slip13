@@ -1,0 +1,16 @@
+// a. Average no. of students participating in each competition
+db.participations.aggregate([{ $group: { _id: "$comp_name", avgStudents: { $avg:
+"$student_count" } } }]);
+// b. Number of students for "Programming" competition
+db.participations.countDocuments({ comp_name: "Programming" });
+// c. Names of first three winners of each competition
+db.competitions.find({}, { _id: 0, comp_name: 1, winners: { $slice: 3 } });
+// d. Students from class 'FY' who participated in 'E-Rangoli'
+db.participations.aggregate([
+{ $match: { comp_name: "E-Rangoli" } },
+{ $lookup: { from: "students", localField: "stud_id", foreignField: "stud_id",
+as: "student" } },
+{ $unwind: "$student" },
+{ $match: { "student.class": "FY" } },
+{ $project: { _id: 0, name: "$student.name", class: "$student.class" } }
+]);
