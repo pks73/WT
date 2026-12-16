@@ -1,0 +1,24 @@
+
+// a. Name of employee who has highest salary
+db.employees.find({}, { _id: 0, emp_name: 1, salary: 1 }).sort({ salary: -1
+}).limit(1);
+// b. Biggest department with max. no. of employees
+db.employees.aggregate([
+{ $group: { _id: "$dept_id", empCount: { $sum: 1 } } },
+{ $sort: { empCount: -1 } },
+{ $limit: 1 },
+{ $lookup: { from: "departments", localField: "_id", foreignField: "dept_id", as:
+"dept" } },
+{ $unwind: "$dept" }
+]);
+// c. Cursor showing department-wise employee information
+var deptCursor = db.employees.aggregate([{ $sort: { dept_id: 1, emp_name: 1 } }]);
+deptCursor.forEach(function(doc) { print(doc.dept_id + " | " + doc.emp_name + " | "
++ doc.salary); });
+// d. Employees in Sales dept with salary > 50000
+db.employees.aggregate([
+{ $lookup: { from: "departments", localField: "dept_id", foreignField: "dept_id",
+as: "dept" } },
+{ $unwind: "$dept" },
+{ $match: { "dept.dept_name": "Sales", salary: { $gt: 50000 } } }
+]);
