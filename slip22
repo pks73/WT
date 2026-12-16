@@ -1,0 +1,10 @@
+// a. Types/models of cars available
+MATCH (c:CarModel) RETURN c.name;
+// b. Sections handled by "Mr. Narayan"
+MATCH (:Staff {name: "Mr. Narayan"})-[:HANDLES]->(s:Section) RETURN s.name;
+// c. Customers who did enquiry only and no purchase
+MATCH (cu:Customer)-[:ENQUIRED]->(c:CarModel)
+WHERE NOT (cu)-[:PURCHASED]->(:CarModel)
+RETURN DISTINCT cu.name;
+// d. Highest selling car model
+MATCH (c:CarModel) RETURN c.name, c.sales ORDER BY c.sales DESC LIMIT 1;
