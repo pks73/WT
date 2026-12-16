@@ -36,5 +36,32 @@ id="desc" rows="3"></textarea></div>
 
 
 
-owners ( owner_id , name , city , contact ) and properties ( prop_id , title ,
-area_sqft , city , rate , owner_id ).
+db.owners.insertMany([
+{ owner_id: "O1", name: "Mr.Patil", city: "Nashik", contact: "9822011111" },
+{ owner_id: "O2", name: "Ms. Joshi", city: "Pune", contact: "9822022222" },
+{ owner_id: "O3", name: "Mr. Kulkarni", city: "Nashik", contact: "9822033333" },
+{ owner_id: "O4", name: "Mrs. Shah", city: "Mumbai", contact: "9822044444" },
+{ owner_id: "O5", name: "Mr. Verma", city: "Nagpur", contact: "9822055555" }
+]);
+db.properties.insertMany([
+{ prop_id: "P1", title: "Green Plot", area_sqft: 1200, city: "Nashik", rate:
+75000, owner_id: "O1" },
+{ prop_id: "P2", title: "Palm Villa", area_sqft: 2400, city: "Nashik", rate:
+185000, owner_id: "O1" },
+{ prop_id: "P3", title: "Metro Flat", area_sqft: 950, city: "Pune", rate: 85000,
+owner_id: "O2" },
+{ prop_id: "P4", title: "Agro Land", area_sqft: 5000, city: "Nashik", rate:
+92000, owner_id: "O3" },
+{ prop_id: "P5", title: "Sky Suite", area_sqft: 1800, city: "Mumbai", rate:
+250000, owner_id: "O4" },
+{ prop_id: "P6", title: "Lake View", area_sqft: 1200, city: "Nagpur", rate:
+65000, owner_id: "O5" }
+]);
+// a. Area-wise property details
+db.properties.aggregate([{ $group: { _id: "$area_sqft", props: { $push: "$$ROOT" }
+} }, { $sort: { _id: 1 } }]);
+// b. Property owned by 'Mr.Patil' having minimum rate
+db.properties.aggregate([
+{ $lookup: { from: "owners", localField: "owner_id", foreignField: "owner_id",
+as: "owner" } },
+{ $unwind: "$owner" },
