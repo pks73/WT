@@ -1,0 +1,19 @@
+// a. All products in inventory
+db.products.find({}, { _id: 0, prod_id: 1, prod_name: 1, stock_qty: 1, price: 1 });
+// b. Orders with value > 20000
+db.orders.find({ order_value: { $gt: 20000 } });
+// c. Orders not yet processed (no invoice generated)
+db.orders.aggregate([
+{ $lookup: { from: "invoices", localField: "order_id", foreignField: "order_id",
+as: "inv" } },
+{ $match: { inv: { $size: 0 } } }
+]);
+// d. Orders along with their invoice for "Mr. Rajiv"
+db.customers.aggregate([
+{ $match: { name: "Mr. Rajiv" } },
+{ $lookup: { from: "orders", localField: "cust_id", foreignField: "cust_id", as:
+"orders" } },
+{ $unwind: "$orders" },
+{ $lookup: { from: "invoices", localField: "orders.order_id", foreignField:
+"order_id", as: "invoice" } }
+]);
