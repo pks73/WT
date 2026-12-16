@@ -1,0 +1,10 @@
+// a. Types of plants in graph model
+MATCH (p:Plant) RETURN DISTINCT p.type;
+// b. Popular flowering plants
+MATCH (p:Plant {type: "Flowering", popular: true}) RETURN p.name;
+// c. Plants sold where qty > 500 in last 2 days
+MATCH (c:Customer)-[s:SOLD]->(p:Plant) WHERE s.qty > 500 AND s.daysAgo <= 2 RETURN
+DISTINCT p.name, s.qty;
+// d. Suppliers in decreasing order who supply "Creepers"
+MATCH (sup:Supplier)-[r:SUPPLIES {category: "Creepers"}]->(p:Plant)
+RETURN sup.name, count(p) AS supplyCount ORDER BY supplyCount DESC;
