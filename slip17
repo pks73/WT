@@ -1,0 +1,10 @@
+// a. Authors who wrote "Comics"
+MATCH (a:Author)-[:WROTE]->(b:Book {genre: "Comics"}) RETURN DISTINCT a.name;
+// b. Count no. of readers of book published by "Sage"
+MATCH (r:Reader)-[:READS]->(b:Book)-[:PUBLISHED_BY]->(:Publisher {name: "Sage"})
+RETURN count(DISTINCT r) AS readerCount;
+// c. Publishers whose name starts with "N"
+MATCH (p:Publisher) WHERE p.name STARTS WITH "N" RETURN p.name;
+// d. People who gave rating >= 3 for a book
+MATCH (r:Reader)-[rev:REVIEWED]->(b:Book) WHERE rev.rating >= 3 RETURN DISTINCT
+r.name, b.title, rev.rating;
