@@ -1,0 +1,23 @@
+// a. Customers whose name starts with 'D'
+db.customers.find({ name: { $regex: /^D/i } });
+// b. Names of customers in descending order who took a loan from Pimpri city
+db.loans.aggregate([
+{ $match: { city: "Pimpri" } },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "cust" } },
+{ $unwind: "$cust" },
+{ $sort: { "cust.name": -1 } },
+{ $project: { _id: 0, name: "$cust.name", loan_amt: 1 } }
+]);
+// c. Customer details having maximum loan amount
+db.loans.aggregate([
+{ $sort: { loan_amt: -1 } },
+{ $limit: 1 },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "cust" } },
+{ $unwind: "$cust" }
+]);
+// d. Update address of "Mr. Patil" where loan_amt > 100000
+var patilLoans = db.loans.find({ loan_amt: { $gt: 100000 } }).map(l => l.cust_id);
+db.customers.updateMany({ name: "Mr. Patil", cust_id: { $in: patilLoans } }, {
+$set: { address: "Pimpri, Pune" } });
