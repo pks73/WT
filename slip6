@@ -1,0 +1,15 @@
+// a. Details of customers who have taken "KomalJeevan" Policy
+db.policies.aggregate([
+{ $match: { policy_name: "KomalJeevan" } },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "customer" } },
+{ $unwind: "$customer" }
+]);
+// b. Average premium amount
+db.policies.aggregate([{ $group: { _id: null, avgPremium: { $avg: "$premium_amt" }
+} }]);
+// c. Increase premium amount by 5% for policy_type = "Monthly"
+db.policies.updateMany({ policy_type: "Monthly" }, { $mul: { premium_amt: 1.05 }
+});
+// d. Count no. of customers who have taken policy type "half yearly"
+db.policies.countDocuments({ policy_type: { $regex: /^half yearly$/i } });
