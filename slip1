@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Project Management</title>
+<style>
+body { background-color: yellow; font-family: Arial, sans-serif; }
+h2 { font-size: 6pt; color: red; text-decoration: underline; }
+.form-box { background-color: yellow; width: 420px; padding: 16px; }
+.field { margin-bottom: 10px; }
+label.lbl { display: inline-block; width: 120px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h2>Project Management</h2>
+<form class="form-box">
+<div class="field"><label class="lbl" for="pname">Project Name</label><input
+type="text" id="pname" placeholder="project name" /></div>
+<div class="field"><label class="lbl" for="assign">Assigned to</label><select
+id="assign"><option>Er Merry Petision</option><option>A. Kulkarni</option></select>
+</div>
+<div class="field"><label class="lbl" for="sdate">Start Date</label><input
+type="date" id="sdate" /></div>
+<div class="field"><label class="lbl" for="edate">End Date</label><input
+type="date" id="edate" /></div>
+<div class="field"><label class="lbl">Priority</label><input type="radio"
+name="p" value="High" /> High <input type="radio" name="p" value="Average" />
+Average <input type="radio" name="p" value="Low" /> Low</div>
+<div class="field"><label class="lbl" for="desc">Description</label><textarea
+id="desc" rows="3"></textarea></div>
+<button type="submit">Submit</button> <button type="reset">Clear</button>
+</form>
+</body>
+</html>
+
+
+
+
+owners ( owner_id , name , city , contact ) and properties ( prop_id , title ,
+area_sqft , city , rate , owner_id ).
