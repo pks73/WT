@@ -1,0 +1,13 @@
+// a. Books of type "text"
+MATCH (b:Book {type: "text"}) RETURN b.title;
+// b. Students who bought both "text" and "reference" books
+MATCH (s:Student)-[:BOUGHT_BOOK]->(:Book {type: "text"})
+MATCH (s)-[:BOUGHT_BOOK]->(:Book {type: "reference"})
+RETURN DISTINCT s.name;
+// c. Most recommended book type
+MATCH (s:Student)-[:RECOMMENDED_BOOK]->(b:Book)
+RETURN b.type, count(s) AS recs ORDER BY recs DESC LIMIT 1;
+// d. Students who bought more than one type of book
+MATCH (s:Student)-[:BOUGHT_BOOK]->(b:Book)
+WITH s, count(DISTINCT b.type) AS typesBought WHERE typesBought > 1
+RETURN s.name, typesBought;
