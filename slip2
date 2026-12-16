@@ -1,0 +1,30 @@
+per System (MongoDB)
+Part A: Bootstrap Container, Row & 3 Columns
+
+<div class="container">
+<div class="row">
+<div class="col-md-4"><h3>Column 1</h3><p>First column content.</p></div>
+<div class="col-md-4"><h3>Column 2</h3><p>Second column content.</p></div>
+<div class="col-md-4"><h3>Column 3</h3><p>Third column content.</p></div>
+</div>
+</div>
+
+Part B: Newspaper, Publisher & City (MongoDB)
+Collections: cities ( city_id , city_name , state ), publishers ( pub_id , pub_name , state ),
+newspapers ( news_id , title , language , pub_id , city_id , state , daily_sales ).
+// a. List all newspapers available in "NASHIK" city
+db.newspapers.aggregate([
+{ $lookup: { from: "cities", localField: "city_id", foreignField: "city_id", as:
+"city" } },
+{ $unwind: "$city" },
+{ $match: { "city.city_name": { $regex: /^nashik$/i } } },
+{ $project: { _id: 0, title: 1, language: 1, daily_sales: 1 } }
+]);
+// b. List all newspapers of "Marathi" language
+db.newspapers.find({ language: "Marathi" }, { _id: 0, title: 1, city_id: 1,
+daily_sales: 1 });
+// c. Count no. of publishers of "Gujrat" state
+db.publishers.countDocuments({ state: { $in: ["Gujrat", "Gujarat"] } });
+// d. Cursor to show newspapers with highest sale in Maharashtra State
+var cur = db.newspapers.find({ state: "Maharashtra" }).sort({ daily_sales: -1 });
+while (cur.hasNext()) { printjson(cur.next()); }
