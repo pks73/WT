@@ -1,0 +1,10 @@
+// a. Names of different medicines
+MATCH (m:Medicine) RETURN DISTINCT m.name;
+// b. Medicines highly used (>= 90%) in Rajasthan
+MATCH (m:Medicine)-[u:USED_IN]->(:State {name: "Rajasthan"}) WHERE u.usagePct >= 90
+RETURN m.name, u.usagePct;
+// c. Highly used Tablet in Gujarat
+MATCH (m:Medicine {form: "Tablet"})-[u:USED_IN]->(:State {name: "Gujarat"}) WHERE
+u.usagePct >= 90 RETURN m.name, u.usagePct;
+// d. Medicines manufacturing "Powder"
+MATCH (m:Medicine {form: "Powder"}) RETURN m.name, m.brand;
