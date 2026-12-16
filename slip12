@@ -1,0 +1,24 @@
+// a. Movies with the highest budget
+db.movies.find().sort({ budget: -1 }).limit(1);
+// b. Producers who produced more than one movie in a year
+db.movies.aggregate([
+{ $unwind: "$producer_ids" },
+{ $group: { _id: { prod_id: "$producer_ids", year: "$release_year" }, count: {
+$sum: 1 } } },
+{ $match: { count: { $gt: 1 } } },
+{ $lookup: { from: "producers", localField: "_id.prod_id", foreignField:
+"prod_id", as: "producer" } },
+{ $unwind: "$producer" }
+]);
+// c. Actors who acted in at least one movie with "Akshay"
+var akshayMovies = db.movies.find({ "cast.actor_name": "Akshay" }).map(m =>
+m.movie_id);
+db.movies.aggregate([
+{ $match: { movie_id: { $in: akshayMovies } } },
+{ $unwind: "$cast" },
+{ $match: { "cast.actor_name": { $ne: "Akshay" } } },
+{ $group: { _id: "$cast.actor_name" } }
+]);
+// d. Movies produced by more than one producer
+db.movies.find({ $expr: { $gt: [{ $size: "$producer_ids" }, 1] } }, { _id: 0,
+title: 1 });
