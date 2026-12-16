@@ -1,0 +1,12 @@
+// a. Details of all departments in the university
+MATCH (d:Department) RETURN d;
+// b. Names of courses provided by Physics department
+MATCH (:Department {name: "Physics"})-[:CONDUCTS]->(c:Course) RETURN c.name;
+// c. Most recommended course in Geography department
+MATCH (:Department {name: "Geography"})-[:CONDUCTS]->(c:Course)<-
+[:RECOMMENDED_COURSE]-(p:Person)
+RETURN c.name, count(p) AS recs ORDER BY recs DESC LIMIT 1;
+// d. Common courses across Mathematics and Computer departments
+MATCH (:Department {name: "Mathematics"})-[:CONDUCTS]->(c:Course)<-[:CONDUCTS]-
+(:Department {name: "Computer"})
+RETURN DISTINCT c.name;
