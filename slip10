@@ -1,0 +1,20 @@
+// a. Products whose warranty period is one year
+db.products.find({ warranty: "1 year" }, { _id: 0, prod_name: 1, brand_id: 1 });
+// b. Customers who made a purchase on "15/08/2023"
+db.orders.aggregate([
+{ $match: { purchase_date: "15/08/2023" } },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "cust" } },
+{ $unwind: "$cust" }
+]);
+// c. Names of products with the brand having highest rating
+var topBrand = db.brands.find().sort({ rating: -1 }).limit(1).toArray()[0];
+db.products.find({ brand_id: topBrand.brand_id }, { _id: 0, prod_name: 1 });
+// d. Customers staying in "Pune" city with billamt > 50000
+db.orders.aggregate([
+{ $match: { billamt: { $gt: 50000 } } },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "cust" } },
+{ $unwind: "$cust" },
+{ $match: { "cust.city": "Pune" } }
+]);
