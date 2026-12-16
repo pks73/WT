@@ -1,0 +1,14 @@
+// a. Orthopedic doctors in "Kothrud" area
+MATCH (d:Doctor {specialization: "Orthopedic"})-[:VISITS]->(h:Hospital {area:
+"Kothrud"})
+RETURN DISTINCT d.name;
+// b. Doctors with specialization in "Pediatric"
+MATCH (d:Doctor {specialization: "Pediatric"}) RETURN d.name;
+// c. Most recommended Pediatrics in "Seren Medows"
+MATCH (p:Person)-[:RECOMMENDED_DOC]->(d:Doctor {specialization: "Pediatric"})-
+[:VISITS]->(h:Hospital {name: "Seren Medows"})
+RETURN d.name, count(p) AS recCount ORDER BY recCount DESC;
+// d. Doctors visiting more than 2 hospitals
+MATCH (d:Doctor)-[:VISITS]->(h:Hospital)
+WITH d, count(DISTINCT h) AS hospCount WHERE hospCount > 2
+RETURN d.name, hospCount;
