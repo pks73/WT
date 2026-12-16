@@ -1,0 +1,15 @@
+CREATE (m1:Movie {title: "Pathaan", boxOffice: 1050, awards: 4})
+CREATE (m2:Movie {title: "Chak De India", boxOffice: 109, awards: 6})
+CREATE (a1:Actor {name: "Shahrukh Khan"})
+CREATE (a1)-[:ACTED_IN {role: "Pathaan"}]->(m1)
+CREATE (a1)-[:ACTED_IN {role: "Kabir Khan"}]->(m2);
+// a. Movie which made highest business
+MATCH (m:Movie) RETURN m.title, m.boxOffice ORDER BY m.boxOffice DESC LIMIT 1;
+// b. Details of movie along with actors
+MATCH (a:Actor)-[r:ACTED_IN]->(m:Movie)
+RETURN m.title, m.boxOffice, m.awards, collect({actor: a.name, role: r.role}) AS
+cast;
+// c. All movies of "Shahrukh Khan"
+MATCH (:Actor {name: "Shahrukh Khan"})-[:ACTED_IN]->(m:Movie) RETURN m.title;
+// d. Movies having more than 2 awards
+MATCH (m:Movie) WHERE m.awards > 2 RETURN m.title, m.awards;
