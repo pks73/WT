@@ -1,0 +1,14 @@
+// a. Names of customers whose first name starts with "S"
+db.customers.find({ name: { $regex: /^S/i } }, { _id: 0, name: 1 });
+// b. Customers who opened an account on "1/1/2020" in branch "Pune Main"
+db.accounts.find({ open_date: "1/1/2020", branch: "Pune Main" });
+// c. Names of customers where acctype = "Saving"
+db.accounts.aggregate([
+{ $match: { acctype: "Saving" } },
+{ $lookup: { from: "customers", localField: "cust_id", foreignField: "cust_id",
+as: "cust" } },
+{ $unwind: "$cust" },
+{ $project: { _id: 0, name: "$cust.name" } }
+]);
+// d. Count total no. of loan account holders of "Kothrud" branch
+db.accounts.countDocuments({ acctype: "Loan", branch: "Kothrud" });
