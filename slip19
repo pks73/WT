@@ -1,0 +1,10 @@
+// a. Characteristics of "Inspiron 15" laptop
+MATCH (l:Laptop {model: "Inspiron 15"}) RETURN l.model, l.company, l.specs;
+// b. Customers who bought a "DELL" laptop
+MATCH (c:Customer)-[:BOUGHT]->(l:Laptop {company: "DELL"}) RETURN DISTINCT c.name;
+// c. Customers who purchased a device on "26/01/2023"
+MATCH (c:Customer)-[:BOUGHT {date: "26/01/2023"}]->(l:Laptop) RETURN DISTINCT
+c.name, l.model;
+// d. Most recommended device
+MATCH (c:Customer)-[:RECOMMENDED_LAPTOP]->(l:Laptop)
+RETURN l.model, count(c) AS recs ORDER BY recs DESC LIMIT 1;
