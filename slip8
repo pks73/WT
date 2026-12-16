@@ -1,0 +1,15 @@
+// a. Items where qty > 300
+db.items.find({ total_qty: { $gt: 300 } });
+// b. Items which have fewer than 5 tags
+db.items.find({ $expr: { $lt: [{ $size: "$tags" }, 5] } });
+// c. Items with status = "B", OR (qty < 50 AND height > 8)
+db.items.find({
+$or: [
+{ status: "B" },
+{ $and: [{ total_qty: { $lt: 50 } }, { height: { $gt: 8 } }] }
+]
+});
+// d. Warehouses keeping item "Planner" with in-stock qty < 20
+db.warehouses.find({
+stock: { $elemMatch: { item_name: "Planner", qty: { $lt: 20 } } }
+}, { _id: 0, warehouse_name: 1, stock: 1 });
