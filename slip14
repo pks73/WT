@@ -1,0 +1,21 @@
+// Create sample graph
+CREATE (s1:Student {name: "Rohan", category: "OBC", income: 120000})
+CREATE (s2:Student {name: "Priya", category: "OBC", income: 150000})
+CREATE (sc1:Scholarship {name: "OBC Merit", category: "OBC", incomeLimit: 200000,
+year: "2020-2021"})
+CREATE (sc2:Scholarship {name: "State PostMatric", category: "OBC", incomeLimit:
+250000, year: "2020-2021"})
+CREATE (s1)-[:BENEFITTED_BY {year: "2020-2021"}]->(sc1)
+CREATE (s2)-[:BENEFITTED_BY {year: "2020-2021"}]->(sc1)
+CREATE (s1)-[:RECOMMENDED]->(s2);
+// a. Names of scholarships for OBC category
+MATCH (sc:Scholarship {category: "OBC"}) RETURN sc.name;
+// b. Count no. of students benefitted in year 2020-2021
+MATCH (s:Student)-[r:BENEFITTED_BY {year: "2020-2021"}]->(sc:Scholarship)
+RETURN count(DISTINCT s) AS benefittedStudents;
+// c. Update income limit for a scholarship
+MATCH (sc:Scholarship {name: "OBC Merit"}) SET sc.incomeLimit = 300000 RETURN sc;
+// d. Most popular scholarship
+MATCH (s:Student)-[:BENEFITTED_BY]->(sc:Scholarship)
+RETURN sc.name, count(s) AS totalBeneficiaries ORDER BY totalBeneficiaries DESC
+LIMIT 1;
