@@ -1,0 +1,11 @@
+// a. Count no. of customers who place order on "1/1/2023"
+MATCH (c:Customer)-[o:ORDERED_THROUGH {date: "1/1/2023"}]->()
+RETURN count(DISTINCT c) AS customerCount;
+// b. Customers whose name starts with S and place order using Swiggy
+MATCH (c:Customer)-[:ORDERED_THROUGH]->(p:Platform {name: "Swiggy"})
+WHERE c.name STARTS WITH "S" RETURN DISTINCT c.name;
+// c. Hotels/restaurants with rating >= 4
+MATCH (r:Restaurant) WHERE r.rating >= 4 RETURN r.name, r.area, r.rating;
+// d. Most recommended hotels in "Kothrud" area
+MATCH (c:Customer)-[:RECOMMENDED]->(r:Restaurant {area: "Kothrud"})
+RETURN r.name, count(c) AS recs ORDER BY recs DESC;
