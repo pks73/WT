@@ -1,0 +1,12 @@
+// a. Characteristics of Four-Wheeler types
+MATCH (v:VehicleType {name: "Four-Wheeler"}) RETURN v.characteristics;
+// b. Customers who bought a Two-Wheeler
+MATCH (c:Customer)-[:BOUGHT_VEHICLE]->(:VehicleType {name: "Two-Wheeler"}) RETURN
+DISTINCT c.name;
+// c. Customers who bought more than one type of vehicle
+MATCH (c:Customer)-[:BOUGHT_VEHICLE]->(v:VehicleType)
+WITH c, count(DISTINCT v) AS typeCount WHERE typeCount > 1
+RETURN c.name, typeCount;
+// d. Most recommended vehicle type
+MATCH (c:Customer)-[:RECOMMENDED_VEHICLE]->(v:VehicleType)
+RETURN v.name, count(c) AS recs ORDER BY recs DESC LIMIT 1;
